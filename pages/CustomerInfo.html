@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta - Información del cliente | Mevoydeviaje.com</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="icons-svg text-3.5">
+    <script src="shared/icons/IconSVG.js"></script>
+    <script src="shared/header/_header.js"></script>
+    <!-- Mi cuenta > Informacion del cliente (igual que mevoydeviaje.com/customer/info): menu
+         lateral (partial _accountNav.js) + formulario en tarjetas. Datos de ejemplo, sin
+         backend: "Guardar" solo muestra el aviso de guardado (js/account.js) -->
+    <main class="w-responsive py-7 pb-15 flex-c lg:grid cl-4 gap-5 lg:gap-6">
+        <script src="shared/account/_accountNav.js" data-active="info"></script>
+
+        <section class="span-3 flex-c gap-6">
+            <h1 class="text-5.5 font-normal">Mi cuenta - Información del cliente</h1>
+
+            <form class="flex-c gap-6" data-account-form novalidate>
+                <section class="card-body flex-c gap-4">
+                    <h2 class="text-4.5 font-normal">Sus datos personales</h2>
+                    <div class="line-horizontal"></div>
+                    <div class="flex-c lg:grid cl-2 gap-4">
+                        <div class="span-2 flex-r wrap ai-c gap-x-4 gap-y-2">
+                            <span class="c-scale-500">Género:</span>
+                            <label class="flex-r ai-c gap-1.5 cursor-pointer"><input type="radio" name="Gender" value="M" checked>Hombre</label>
+                            <label class="flex-r ai-c gap-1.5 cursor-pointer"><input type="radio" name="Gender" value="F">Mujer</label>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="FirstName">Primer nombre: <span class="c-red">*</span></label>
+                            <input type="text" id="FirstName" name="FirstName" value="Admin" required>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="LastName">Apellido: <span class="c-red">*</span></label>
+                            <input type="text" id="LastName" name="LastName" value="Smith" required>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <span class="c-scale-500" id="dob-label">Fecha de nacimiento:</span>
+                            <div class="grid cl-3 gap-1" role="group" aria-labelledby="dob-label">
+                                <select name="DateOfBirthDay" aria-label="Día" data-dob-dia><option value="0">Día</option></select>
+                                <select name="DateOfBirthMonth" aria-label="Mes">
+                                    <option value="0">Mes</option>
+                                    <option value="1">Enero</option>
+                                    <option value="2">Febrero</option>
+                                    <option value="3">Marzo</option>
+                                    <option value="4">Abril</option>
+                                    <option value="5">Mayo</option>
+                                    <option value="6">Junio</option>
+                                    <option value="7">Julio</option>
+                                    <option value="8">Agosto</option>
+                                    <option value="9">Setiembre</option>
+                                    <option value="10">Octubre</option>
+                                    <option value="11">Noviembre</option>
+                                    <option value="12">Diciembre</option>
+                                </select>
+                                <select name="DateOfBirthYear" aria-label="Año" data-dob-anio><option value="0">Año</option></select>
+                            </div>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="Email">Correo electrónico: <span class="c-red">*</span></label>
+                            <input type="email" id="Email" name="Email" value="admin@ejemplo.com" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card-body flex-c gap-4">
+                    <h2 class="text-4.5 font-normal">Su dirección</h2>
+                    <div class="line-horizontal"></div>
+                    <div class="flex-c lg:grid cl-2 gap-4">
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="StreetAddress">Dirección de la calle: <span class="c-red">*</span></label>
+                            <input type="text" id="StreetAddress" name="StreetAddress" value="Av. Ejemplo 123" required>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="ZipPostalCode">Código postal: <span class="c-red">*</span></label>
+                            <input type="text" id="ZipPostalCode" name="ZipPostalCode" value="15001" required>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="City">Ciudad: <span class="c-red">*</span></label>
+                            <input type="text" id="City" name="City" value="Lima" required>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="CountryId">País: <span class="c-red">*</span></label>
+                            <select id="CountryId" name="CountryId" required>
+                                <option value="">Seleccionar país</option>
+                                <option value="AR">Argentina</option>
+                                <option value="BR">Brasil</option>
+                                <option value="CL">Chile</option>
+                                <option value="CO">Colombia</option>
+                                <option value="EC">Ecuador</option>
+                                <option value="US">Estados Unidos</option>
+                                <option value="MX">México</option>
+                                <option value="PE" selected>Perú</option>
+                            </select>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="StateProvinceId">Estado/provincia: <span class="c-red">*</span></label>
+                            <select id="StateProvinceId" name="StateProvinceId" required>
+                                <option value="">Seleccione el estado</option>
+                                <option>Amazonas</option>
+                                <option>Áncash</option>
+                                <option>Arequipa</option>
+                                <option>Cusco</option>
+                                <option>La Libertad</option>
+                                <option selected>Lima (Región)</option>
+                                <option>Madre de Dios</option>
+                                <option>Piura</option>
+                                <option>Ucayali</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card-body flex-c gap-4">
+                    <h2 class="text-4.5 font-normal">Su información de contacto</h2>
+                    <div class="line-horizontal"></div>
+                    <div class="flex-c lg:grid cl-2 gap-4">
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="Phone">Teléfono: <span class="c-red">*</span></label>
+                            <input type="tel" id="Phone" name="Phone" value="999 999 999" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card-body flex-c gap-4">
+                    <h2 class="text-4.5 font-normal">Opciones</h2>
+                    <div class="line-horizontal"></div>
+                    <div class="flex-c lg:grid cl-2 gap-4">
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="DocType">Tipo Documento: <span class="c-red">*</span></label>
+                            <select id="DocType" name="DocType">
+                                <option value="1" selected>DNI</option>
+                                <option value="2">RUC</option>
+                                <option value="3">CEX</option>
+                                <option value="4">PAS</option>
+                            </select>
+                        </div>
+                        <div class="flex-c gap-1">
+                            <label class="c-scale-500" for="DocNumber">Documento de Identidad: <span class="c-red">*</span></label>
+                            <input type="text" id="DocNumber" name="DocNumber" value="12345678" required>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="flex-r ai-c jc-r gap-3">
+                    <span data-account-guardado role="status" hidden>
+                        <span class="flex-r ai-c gap-1 c-green"><svg class="bs-icon m-0"><use xlink:href="#i-checkmark"></use></svg>Datos guardados</span>
+                    </span>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="shared/footer/_footer.js"></script>
+
+    <script src="../js/scriptCss.js"></script>
+    <script src="../js/destinations-data.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/account.js"></script>
+</body>
+</html>

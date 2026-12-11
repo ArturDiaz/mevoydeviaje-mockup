@@ -25,8 +25,8 @@
                     <section class="menu-movil-seccion">
                         <p class="menu-movil-titulo">Mi cuenta</p>
                         <p class="menu-movil-hola"><svg class="bs-icon"><use xlink:href="#i-user"></use></svg>Hola Admin</p>
-                        <a class="menu-movil-link" href="#">Mi cuenta</a>
-                        <a class="menu-movil-link" href="#">Órdenes</a>
+                        <a class="menu-movil-link" href="${root}pages/CustomerInfo.html">Mi cuenta</a>
+                        <a class="menu-movil-link" href="${root}pages/OrderHistory.html">Órdenes</a>
                         <a class="menu-movil-link" href="#">Cerrar sesión</a>
                     </section>
                     <section class="menu-movil-seccion">
@@ -59,11 +59,22 @@
                 <option value="es">US Dollar</option>
                 <option value="en">SOL</option>
             </select>
-            <button class="header-cuenta user-account-link ct-user-account-btn ico-account flex-r ai-c gap-1 btn btn-default-outline p-2-3-2-3 border-r-3" type="button">
-                <svg class="bs-icon"><use xlink:href="#i-user"></use></svg>
-                <span class="max-sm:hidden">Hola Admin</span>
-                <svg class="bs-icon sm:hidden"><use xlink:href="#i-dots-vertical"></use></svg>
-            </button>
+            <!-- Cuenta: como en mevoydeviaje.com, "Hola Admin" abre un menu (hover/foco) con
+                 Mi cuenta, Ordenes y Cerrar sesion (.header-cuenta-menu en styles.css) -->
+            <div class="header-cuenta-wrap relative flex-r">
+                <button class="header-cuenta user-account-link ct-user-account-btn ico-account flex-r ai-c gap-1 btn btn-default-outline p-2-3-2-3 border-r-3" type="button" aria-haspopup="true">
+                    <svg class="bs-icon"><use xlink:href="#i-user"></use></svg>
+                    <span class="max-sm:hidden">Hola Admin</span>
+                    <svg class="bs-icon sm:hidden"><use xlink:href="#i-dots-vertical"></use></svg>
+                </button>
+                <div class="header-cuenta-menu">
+                    <ul class="flex-c p-2 bg-white border-r-3 c-default">
+                        <li><a class="flex-r ai-c gap-2 px-4 py-2.5 border-r-3" href="${root}pages/CustomerInfo.html"><svg class="bs-icon m-0"><use xlink:href="#i-customer-info"></use></svg>Mi cuenta</a></li>
+                        <li><a class="flex-r ai-c gap-2 px-4 py-2.5 border-r-3" href="${root}pages/OrderHistory.html"><svg class="bs-icon m-0"><use xlink:href="#i-customer-orders"></use></svg>Órdenes</a></li>
+                        <li><a class="flex-r ai-c gap-2 px-4 py-2.5 border-r-3" href="#"><svg class="bs-icon m-0"><use xlink:href="#i-arrow-back"></use></svg>Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
             <!-- Carrito: como en mevoydeviaje.com, el icono lleva al carrito y en desktop
                  (hover o foco) abre un mini carrito con los boletos (.header-carrito en styles.css) -->
             <div class="header-carrito relative flex-r">

@@ -1,15 +1,19 @@
-// Partial del footer. Solo enlaces/iconos decorativos (href="#"), sin accion real:
-// se cablearan mas adelante cuando existan las paginas de destino.
-document.write(`
+// Partial del footer. La mayoria son enlaces decorativos (href="#"); los de "Mi cuenta"
+// van a las paginas de la replica. Como el header, calcula la raiz del proyecto a partir
+// de la URL del propio script, para que los enlaces funcionen desde index.html y desde pages/.
+(function () {
+    var root = document.currentScript.src.replace(/pages\/shared\/footer\/_footer\.js.*$/, '');
+
+    document.write(`
 <footer class="bg-white">
     <div class="w-responsive line-horizontal"></div>
     <div class="w-responsive py-7">
         <div class="grid cl-4 max-md:cl-1 gap-6">
             <div class="flex-c gap-3">
                 <span class="text-4.5 font-bold">Mi cuenta</span>
-                <a class="text-3.5 c-scale-500" href="#">Mi cuenta</a>
-                <a class="text-3.5 c-scale-500" href="#">Mis pedidos</a>
-                <a class="text-3.5 c-scale-500" href="#">Carrito de compras</a>
+                <a class="text-3.5 c-scale-500" href="${root}pages/CustomerInfo.html">Mi cuenta</a>
+                <a class="text-3.5 c-scale-500" href="${root}pages/OrderHistory.html">Mis pedidos</a>
+                <a class="text-3.5 c-scale-500" href="${root}pages/Checkout.html">Carrito de compras</a>
             </div>
             <div class="flex-c gap-3">
                 <span class="text-4.5 font-bold">Información</span>
@@ -49,3 +53,4 @@ document.write(`
     </div>
 </footer>
 `);
+})();

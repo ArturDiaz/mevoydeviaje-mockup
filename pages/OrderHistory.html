@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta - Órdenes | Mevoydeviaje.com</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="icons-svg text-3.5">
+    <script src="shared/icons/IconSVG.js"></script>
+    <script src="shared/header/_header.js"></script>
+    <!-- Mi cuenta > Ordenes (igual que mevoydeviaje.com/order/history): menu lateral
+         (partial _accountNav.js) + filtro por periodo + grilla de pedidos. El filtro usa
+         data-fecha de cada .order-item (js/account.js); el estado reusa c-orange/c-red/c-green -->
+    <main class="w-responsive py-7 pb-15 flex-c lg:grid cl-4 gap-5 lg:gap-6">
+        <script src="shared/account/_accountNav.js" data-active="orders"></script>
+
+        <section class="span-3 flex-c gap-5">
+            <div class="flex-r wrap ai-c jc-b gap-3">
+                <h1 class="text-5.5 font-normal">Mi cuenta - Órdenes</h1>
+                <label class="flex-r ai-c gap-2.5">
+                    <span class="c-scale-500">Pedidos de</span>
+                    <select data-order-periodo>
+                        <option value="all" selected>todos los tiempos</option>
+                        <option value="day">el día pasado</option>
+                        <option value="week">la semana pasada</option>
+                        <option value="month">el mes pasado</option>
+                        <option value="halfyear">los últimos seis meses</option>
+                        <option value="year">el año pasado</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="flex-c min-md:grid cl-2 gap-4" data-order-list>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-12-09">
+                    <div class="flex-c">
+                        <b>Vuelo a Miami</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 244360881783</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-orange">Pendiente</span></li>
+                        <li>Fecha de pedido: 9/12/2026 12:13:55</li>
+                        <li>Total del pedido: $142.44</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=244360881783"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-12-09">
+                    <div class="flex-c">
+                        <b>Vuelo a Puerto Maldonado</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 239447448674</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-red">Cancelado</span></li>
+                        <li>Fecha de pedido: 9/12/2026 10:50:47</li>
+                        <li>Total del pedido: $679.92</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=239447448674"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-11-30">
+                    <div class="flex-c">
+                        <b>Vuelo a Arequipa</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 340317088570</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-green">Completa</span></li>
+                        <li>Fecha de pedido: 30/11/2026 01:07:15</li>
+                        <li>Total del pedido: $133.90</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=340317088570"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-08-15">
+                    <div class="flex-c">
+                        <b>Punta Cana - Caribe Deluxe Princess</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 814509619726</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-orange">Pendiente</span></li>
+                        <li>Fecha de pedido: 15/08/2026 12:21:49</li>
+                        <li>Total del pedido: $3,110.00</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=814509619726"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-08-15">
+                    <div class="flex-c">
+                        <b>Buenos Aires - Hotel Madero</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 810815228110</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-orange">Pendiente</span></li>
+                        <li>Fecha de pedido: 15/08/2026 11:20:17</li>
+                        <li>Total del pedido: $1,730.00</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=810815228110"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-07-02">
+                    <div class="flex-c">
+                        <b>Aruba - Eagle Aruba Resort</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 003156521409</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-green">Completa</span></li>
+                        <li>Fecha de pedido: 2/07/2026 09:52:37</li>
+                        <li>Total del pedido: S/ 7.02</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=003156521409"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-06-30">
+                    <div class="flex-c">
+                        <b>Cyber Curazao</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 002612697743</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-green">Completa</span></li>
+                        <li>Fecha de pedido: 30/06/2026 17:51:26</li>
+                        <li>Total del pedido: S/ 35.12</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=002612697743"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+                <article class="order-item card-body flex-c gap-3 p-4" data-fecha="2026-06-25">
+                    <div class="flex-c">
+                        <b>Buenos Aires - Dora Hotel</b>
+                        <span class="text-3 c-scale-500">Número de pedido: 002792466081</span>
+                    </div>
+                    <ul class="flex-c c-scale-500">
+                        <li>Estado del pedido: <span class="c-green">Completa</span></li>
+                        <li>Fecha de pedido: 25/06/2026 16:38:43</li>
+                        <li>Total del pedido: S/ 35.12</li>
+                    </ul>
+                    <a class="order-detalles flex-r ai-c gap-1 as-r text-3" href="OrderDetails.html?id=002792466081"><svg class="bs-icon m-0"><use xlink:href="#i-menu-deep"></use></svg>Detalles</a>
+                </article>
+            </div>
+            <div data-order-vacio hidden>
+                <p class="card-body text-c c-scale-500">No hay pedidos en este periodo.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="shared/footer/_footer.js"></script>
+
+    <script src="../js/scriptCss.js"></script>
+    <script src="../js/destinations-data.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/account.js"></script>
+</body>
+</html>

@@ -374,6 +374,8 @@ ul, li, a{
 .c-scale-500{color: var(--scale-500);}
 .c-primary, .c-blue{color: var(--primary);}
 .c-green{color: var(--green);}
+.c-orange{color: var(--orange);}
+.c-red{color: var(--red);}
 .a-cyber {
     border-radius: 20px;
     background: var(--pink-50\%) !important;
@@ -532,6 +534,11 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
     background: var(--primary-300-trans);
     color: white;
     border-color: white;
+}
+/* El hover generico de .btn-default-outline (fondo claro) dejaba el texto blanco invisible;
+   en el header se oscurece el azul, tambien mientras su menu esta abierto */
+.user-account-link:hover, .header-cuenta-wrap:focus-within .user-account-link {
+    background: var(--primary-500-trans);
 }
 .k-input {
     position: relative;
@@ -705,6 +712,14 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
     .header-carrito:focus-within .carrito-flyout { display: block; }
 }
 .carrito-flyout-body { box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+/* Menu de "Hola Admin" (replica del #flyout-account): mismo patron que el mini carrito.
+   En mobile el boton no se muestra (va en el menu hamburguesa), asi que tampoco el menu */
+.header-cuenta-menu { display: none; position: absolute; top: 100%; right: 0; z-index: 100; min-width: 190px; padding-top: 8px; }
+.header-cuenta-wrap:hover .header-cuenta-menu,
+.header-cuenta-wrap:focus-within .header-cuenta-menu { display: block; }
+.header-cuenta-menu ul { border: 1px solid var(--scale-200); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.header-cuenta-menu a { white-space: nowrap; color: var(--c-text); }
+.header-cuenta-menu a:hover { background: var(--primary-50-trans); color: var(--primary); }
 /* Menu hamburguesa mobile (ver _header.js), replica del de mevoydeviaje.com: debajo
    de 768px la moneda y la cuenta salen del header y pasan a un panel lateral */
 .menu-movil-abrir, .menu-movil { display: none; }
@@ -967,6 +982,10 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
 .badge-red {
     background: var(--red-50);
     color: var(--red);
+}
+.badge-green {
+    background: var(--green-100);
+    color: var(--green);
 }
 .badge-cyber {
     width: fit-content;
@@ -2000,3 +2019,37 @@ body.modal-open {
     max-height: 55vh;
     overflow-y: auto;
 }
+
+/* MI CUENTA (CustomerInfo.html, OrderHistory.html; menu en shared/account/_accountNav.js),
+   replica de mevoydeviaje.com/customer/info: en desktop el menu es una tarjeta lateral;
+   debajo de 1024px las opciones pasan a una fila de chips con scroll horizontal */
+.account-nav-avatar { background: var(--primary-50-trans); }
+.account-nav-lista { overflow-x: auto; scrollbar-width: thin; }
+.account-nav-lista li { flex-shrink: 0; }
+.account-nav-lista a { padding: .45rem .75rem; border-radius: 10px; color: var(--scale-500); white-space: nowrap; }
+.account-nav-lista a:hover { color: var(--primary); }
+.account-nav-lista a.activo { background: var(--primary-50-trans); color: var(--primary); }
+@media (min-width: 1024px) {
+    .account-nav { background: #fff; border: 1px solid var(--scale-200); border-radius: 15px; }
+    .account-nav-perfil { border-bottom: 1px solid var(--scale-200); }
+    .account-nav-lista { overflow: visible; }
+}
+@media (max-width: 1023px) {
+    .account-nav-lista a { background: #fff; border: 1px solid var(--scale-200); }
+    .account-nav-lista a.activo { border-color: transparent; }
+}
+.order-detalles { color: var(--c-text); }
+.order-detalles:hover { color: var(--primary); }
+
+/* DETALLE DE PEDIDO (OrderDetails.html, datos en js/orders-data.js) */
+.od-img { object-fit: cover; flex-shrink: 0; }
+/* Resumen del pedido: mismo radio que .card-body (15px) para seguir el look and feel */
+.od-resumen { border-radius: 15px; }
+/* "Imprimir" (window.print): solo el contenido del pedido */
+@media print {
+    header, footer, .no-print { display: none !important; }
+    body { background: #fff; }
+}
+/* Enlace/boton de texto azul (como .btn-link-3 de mevoydeviaje.com): Imprimir / Factura en PDF */
+.btn-link-3 { border: 0; background: transparent; color: var(--primary); cursor: pointer; font: inherit; }
+.btn-link-3:hover { color: var(--primary-hover); }

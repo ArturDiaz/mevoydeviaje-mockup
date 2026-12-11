@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del pedido | Mevoydeviaje.com</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="icons-svg text-3.5">
+    <script src="shared/icons/IconSVG.js"></script>
+    <script src="shared/header/_header.js"></script>
+    <!-- Mi cuenta > Ordenes > Detalles (igual que mevoydeviaje.com/orderdetails/<id>).
+         Una sola pagina para todos los pedidos: OrderDetails.html?id=<numero de pedido>.
+         js/account.js llena los [data-od-*] con js/orders-data.js. El resumen cambia de
+         color segun el estado: badge-orange (pendiente), badge-green (completa), badge-red (cancelado) -->
+    <main class="w-responsive py-7 pb-15">
+        <div class="flex-c lg:grid cl-6 gap-6" data-od>
+            <div class="span-4 flex-c gap-4">
+                <div class="flex-r wrap ai-c jc-b gap-x-3 gap-y-1">
+                    <div class="flex-r ai-c gap-3">
+                        <a class="flex-r c-default" href="OrderHistory.html" title="Volver a mis órdenes" aria-label="Volver a mis órdenes">
+                            <svg class="bs-icon m-0 text-5"><use xlink:href="#i-arrow-back"></use></svg>
+                        </a>
+                        <h1 class="text-5.5 font-normal">Información de pedido</h1>
+                    </div>
+                    <div class="flex-r gap-2 no-print">
+                        <button type="button" class="btn-link-3 p-1" data-od-imprimir>Imprimir</button>
+                        <a class="btn-link-3 p-1" href="#">Factura en PDF</a>
+                    </div>
+                </div>
+
+                <!-- Resumen: color, icono y textos segun el estado -->
+                <div class="od-resumen flex-r gap-3 p-5 w-full" data-od-resumen>
+                    <svg class="bs-icon m-0 text-4 mt-0.5"><use data-od-resumen-icono xlink:href="#i-time"></use></svg>
+                    <div class="flex-c gap-1">
+                        <b class="text-4 uppercase mb-1">Orden <span data-od-numero></span></b>
+                        <span>Fecha de pedido: <span data-od-fecha></span></span>
+                        <b>Estado del pedido: <span data-od-estado></span></b>
+                        <span>Total del pedido: <span class="c-default" data-od-total></span></span>
+                    </div>
+                </div>
+
+                <!-- Producto -->
+                <div class="card-body flex-r gap-4 p-4">
+                    <img class="od-img size-18 border-r-3" data-od-img src="" alt="" width="72" height="72">
+                    <div class="flex-c gap-2 min-w-0 w-full">
+                        <div class="flex-c">
+                            <span class="text-3 c-scale-400" data-od-tipo></span>
+                            <b class="text-4" data-od-titulo></b>
+                        </div>
+                        <ul class="flex-c gap-0.5 text-3" data-od-atributos></ul>
+                        <ul class="flex-c gap-0.5 text-3" data-od-pasajeros></ul>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r wrap ai-c jc-b gap-2 text-3">
+                            <span class="c-scale-500">Cantidad: 1 · Precio: <span data-od-precio></span></span>
+                            <span>Total: <b class="text-3.5" data-od-subtotal-item></b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solo pedidos de vuelo: el mismo detalle del acordeon "Detalle" de Checkout
+                     (itinerario, tarifa, condiciones, equipaje) desde js/flight-details.js -->
+                <div data-od-vuelo hidden>
+                    <section class="card-body flex-c p-4 lg:px-6">
+                        <h2 class="text-4 font-bold">Detalle del vuelo</h2>
+                        <div data-flight-detail></div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Columna derecha: facturacion y pago, luego totales -->
+            <aside class="span-2 lg:sticky top-3 as-l w-full flex-c gap-4">
+                <div class="card-body flex-c gap-4 p-4">
+                    <div class="flex-c gap-1">
+                        <h2 class="text-4 font-bold mb-1">Dirección de facturación</h2>
+                        <span>Admin Smith</span>
+                        <span class="c-scale-500">Correo electrónico: admin@ejemplo.com</span>
+                    </div>
+                    <div class="line-horizontal"></div>
+                    <div class="flex-c gap-1">
+                        <h2 class="text-4 font-bold mb-1">Pago</h2>
+                        <span class="flex-r ai-c gap-2"><svg class="bs-icon m-0 c-scale-500"><use xlink:href="#i-credit-card"></use></svg><span data-od-pago></span></span>
+                    </div>
+                </div>
+                <div class="card-body flex-c gap-2 p-4">
+                    <div class="flex-r jc-b"><span>Sub-total:</span><span data-od-subtotal></span></div>
+                    <div data-od-descuento-fila hidden>
+                        <div class="flex-r jc-b c-green"><span>Descuento:</span><span data-od-descuento></span></div>
+                    </div>
+                    <div class="flex-r jc-b"><span>Impuestos:</span><span data-od-impuestos></span></div>
+                    <div class="line-horizontal my-1"></div>
+                    <div class="flex-r jc-b ai-c"><span>Total del pedido:</span><b class="text-5 font-normal" data-od-total-final></b></div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Si el ?id no existe en orders-data.js -->
+        <div data-od-noexiste hidden>
+            <div class="card-body flex-c ai-c gap-3 text-c">
+                <span class="text-4.5">No encontramos este pedido</span>
+                <a class="btn btn-primary" href="OrderHistory.html">Ver mis órdenes</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="shared/footer/_footer.js"></script>
+
+    <script src="../js/scriptCss.js"></script>
+    <script src="../js/destinations-data.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/orders-data.js"></script>
+    <script src="../js/flight-details.js"></script>
+    <script src="../js/account.js"></script>
+</body>
+</html>
