@@ -356,6 +356,12 @@ ul, li, a{
     background: var(--pink-100);
     color: var(--pink);
 }
+/* Aviso suave (p.ej. escala/cambio de avion): un ajuste, no un error. El texto va
+   un tono mas oscuro que --orange para que se lea bien sobre --orange-100 */
+.badge-orange {
+    background: var(--orange-100);
+    color: #b85a12;
+}
 .badge-blue {
     background: var(--primary-100);
     color: var(--primary);
@@ -367,6 +373,7 @@ ul, li, a{
 .c-scale-400{color: var(--scale-400);}
 .c-scale-500{color: var(--scale-500);}
 .c-primary, .c-blue{color: var(--primary);}
+.c-green{color: var(--green);}
 .a-cyber {
     border-radius: 20px;
     background: var(--pink-50\%) !important;
@@ -689,6 +696,15 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
         color: var(--c-text);
     }
 }
+/* Mini carrito del header (replica del #flyout-cart de mevoydeviaje.com): solo desktop,
+   se abre con hover o con foco de teclado. El padding-top hace de puente para que el
+   hover no se pierda entre el icono y el panel. En mobile el icono solo enlaza al carrito. */
+.carrito-flyout { display: none; position: absolute; top: 100%; right: 0; z-index: 100; width: 300px; padding-top: 8px; }
+@media (min-width: 1024px) {
+    .header-carrito:hover .carrito-flyout,
+    .header-carrito:focus-within .carrito-flyout { display: block; }
+}
+.carrito-flyout-body { box-shadow: 0 4px 12px rgba(0,0,0,.12); }
 /* Menu hamburguesa mobile (ver _header.js), replica del de mevoydeviaje.com: debajo
    de 768px la moneda y la cuenta salen del header y pasan a un panel lateral */
 .menu-movil-abrir, .menu-movil { display: none; }
@@ -1075,7 +1091,8 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--primary);
+    border: 2px solid var(--c-text);
+    background: transparent;
     flex-shrink: 0;
 }
 .itinerary-connector {
@@ -1084,10 +1101,37 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="password
 }
 .itinerary-connector .itinerary-marker {
     padding-top: 0;
+    justify-content: stretch;
 }
+/* Punto de llegada de un vuelo (.itinerary-stop pt-2): el pt-2 separa el texto, pero
+   la linea debe seguir hasta 4px del circulo, igual que en la salida. El marcador
+   sube lo que mide el pt-2 y un ::before dibuja ese tramo de linea */
+.itinerary-connector:has(.line-vertical-itinerary) + .itinerary-stop .itinerary-marker {
+    margin-top: -0.5rem;
+    padding-top: 0;
+}
+.itinerary-connector:has(.line-vertical-itinerary) + .itinerary-stop .itinerary-marker::before {
+    content: "";
+    width: 2px;
+    height: calc(0.5rem + 2px);
+    margin-bottom: 4px;
+    background: var(--scale-200);
+}
+/* La linea del vuelo llena todo el alto del tramo y ademas baja desde el punto de
+   salida (::after), asi queda pegada a los circulos. En una escala (conector sin
+   linea) y en el ultimo punto no se dibuja */
 .line-vertical-itinerary {
     width: 2px;
+    flex: 1;
     min-height: 40px;
+    background: var(--scale-200);
+}
+.itinerary-stop .itinerary-marker { justify-content: flex-start; }
+.itinerary-stop:has(+ .itinerary-connector .line-vertical-itinerary) .itinerary-marker::after {
+    content: "";
+    flex: 1;
+    width: 2px;
+    margin-top: 4px;
     background: var(--scale-200);
 }
 .itinerary-connector-body {
@@ -1897,4 +1941,62 @@ body.modal-open {
         object-fit: cover;
     }
     &:hover { transform: translateY(-4px); }
+}
+
+/* CHECKOUT (pages/Checkout.html + js/checkout.js), paso 4 "Pagar y finalizar", igual
+   que mevoydeviaje.com/order/checkout. La pagina se arma con utilidades (scriptCss.js);
+   aqui solo va lo que no tiene utilidad: estados, pseudo-elementos y la barra mobile */
+
+/* Pasos de arriba: circulo gris -> verde con check al completarse (data-state="done");
+   en desktop una linea los une, en mobile el estado va tras un "·" */
+.checkout-step-mark { border: 1.5px solid var(--scale-300); }
+.checkout-step[data-state="done"] .checkout-step-mark {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+.checkout-step-status::before { content: "·"; margin-right: 6px; }
+@media (min-width: 1024px) {
+    .checkout-step-status::before { content: none; }
+    .checkout-step + .checkout-step::before {
+        content: "";
+        width: 56px;
+        height: 2px;
+        margin: 0 8px;
+        border-radius: 2px;
+        background: var(--scale-200);
+    }
+    .checkout-step[data-state="done"] + .checkout-step::before { background: var(--green); }
+}
+
+/* "Detalle" del item: el panel usa el acordeon generico [id$="-collapse"] y
+   toggleSection (script.js), que tambien marca .is-collapsed en .cart-item-footer */
+.cart-item-footer .toggle-icon,
+.checkout-mobile-toggle .toggle-icon { transition: transform .25s ease; }
+/* el acordeon generico tope en 600px; con escalas, en mobile el detalle mide mas */
+.cart-item-footer + [id$="-collapse"]:not(.is-collapsed) { max-height: none; }
+.cart-item-footer:not(.is-collapsed) .toggle-icon,
+.checkout-mobile-toggle[aria-expanded="true"] .toggle-icon { transform: rotate(180deg); }
+
+/* Medio de pago: fondo al pasar el mouse y en el elegido */
+.method-item:hover, .method-item:has(input:checked) { background: var(--scale-100); }
+
+[data-checkout-submit]:disabled {
+    opacity: .3;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* Barra fija inferior (mobile/tablet; display/posicion van por utilidades en el HTML) */
+.checkout-mobile-bar {
+    grid-template-columns: 1fr auto auto;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, .08);
+}
+.checkout-mobile-detalle {
+    grid-column: 1 / -1;
+    max-height: 55vh;
+    overflow-y: auto;
 }

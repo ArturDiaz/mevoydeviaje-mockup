@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mevoydeviaje.com</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="page-checkout icons-svg text-3.5">
+    <script src="shared/icons/IconSVG.js"></script>
+    <script src="shared/header/_header.js"></script>
+    <!-- Paso 4 "Pagar y finalizar" (igual que mevoydeviaje.com/order/checkout), armado con
+         las utilidades de scriptCss.js. La logica (pasos, medio de pago, quitar items,
+         totales, barra mobile) esta en js/checkout.js; el CSS propio (seccion CHECKOUT de
+         styles.css) es solo lo que no tiene utilidad -->
+    <main class="w-responsive py-7 pb-15 max-md:pb-30">
+        <section class="card-body py-3 px-4 lg:py-3.5 lg:px-6 mb-5">
+            <b class="block mb-2 text-4">Pago de tu reserva</b>
+            <ol class="checkout-steps flex-c lg:flex-r lg:ai-c gap-1.5 lg:gap-0">
+                <li class="checkout-step flex-r ai-c gap-2 lg:gap-2.5 min-w-0" data-step="pago" data-state="pending">
+                    <span class="checkout-step-mark flex-r ai-c jc-c size-5 lg:size-5.5 border-r-10 text-3 font-semibold c-scale-500">1</span>
+                    <span class="flex-r wrap gap-x-1.5 lg:flex-c lg:ai-l leading-tight">
+                        <span>Medio de pago</span>
+                        <span class="checkout-step-status text-3 c-scale-500">Elige cómo pagar</span>
+                    </span>
+                </li>
+                <li class="checkout-step flex-r ai-c gap-2 lg:gap-2.5 min-w-0" data-step="terminos" data-state="pending">
+                    <span class="checkout-step-mark flex-r ai-c jc-c size-5 lg:size-5.5 border-r-10 text-3 font-semibold c-scale-500">2</span>
+                    <span class="flex-r wrap gap-x-1.5 lg:flex-c lg:ai-l leading-tight">
+                        <span>Términos y condiciones</span>
+                        <span class="checkout-step-status text-3 c-scale-500">Acéptalos para pagar</span>
+                    </span>
+                </li>
+            </ol>
+        </section>
+
+        <form id="checkoutForm" novalidate>
+            <div class="flex-c lg:grid cl-6 gap-10">
+                <div class="flex-c gap-4 span-4">
+                    <!-- Items del carrito (.cart-item-row + data-price los usa checkout.js) -->
+                    <div class="flex-c gap-4">
+                        <div class="cart-item-row card-body flex-c gap-2 px-4 pt-4 pb-2 lg:px-6" data-price="105.00">
+                            <div class="flex-r gap-3">
+                                <img class="w-20 h-20 border-r-3 max-sm:hidden" src="../img/vuelos/arequipa_350x350.webp" alt="Arequipa" width="80" height="80">
+                                <div class="flex-c text-3 min-w-0">
+                                    <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                    <a class="text-4.5 c-default">Vuelo a Arequipa</a>
+                                    <span class="mt-1">18 dic - 26 dic 2026 · Reserva ASJB8M</span>
+                                    <span class="flex-r ai-c gap-1 mt-1">
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-user"></use></svg>Artur diaz | <em class="text-2.5">(Pasajero 1)</em>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="badge badge-red px-3 py-2 text-3 leading-snug" role="alert">No pudimos validar este vuelo con tu reserva. Vuelve a buscarlo y resérvalo de nuevo.</div>
+                            <div class="line-horizontal"></div>
+                            <!-- "Detalle" despliega el panel siguiente via toggleSection (script.js),
+                                 que alterna .is-collapsed en el panel y en este footer -->
+                            <div class="cart-item-footer is-collapsed flex-r jc-b ai-c gap-3">
+                                <div class="flex-r ai-c gap-2">
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-scale-500 cursor-pointer" data-quitar>
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-remove"></use></svg><span>Quitar</span>
+                                    </button>
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-primary cursor-pointer" onclick="toggleSection('item-ASJB8M-collapse')" aria-controls="item-ASJB8M-collapse">
+                                        <span>Detalle</span><svg class="bs-icon toggle-icon m-0"><use xlink:href="#i-arrow-bottom"></use></svg>
+                                    </button>
+                                </div>
+                                <span class="flex-r ai-c gap-1"><span class="text-3">Total:</span> <b class="text-4">$105.00</b></span>
+                            </div>
+                            <div id="item-ASJB8M-collapse" class="is-collapsed">
+                                <div class="flex-c lg:grid cl-2 gap-4 mb-3 mt-4 border-r-3">
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Ida</b> · mié 18 dic 2026 · Directo · 1h 30m</span>
+                                            <div class="flex-c">
+                                            <div class="itinerary-stop">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c pb-2">
+                                                    <span class="text-3.5 font-bold">06:15 · Lima (LIM)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-connector">
+                                                <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                <div class="itinerary-connector-body">
+                                                    <div class="flex-r ai-c gap-2">
+                                                        <img class="i-logos" src="../img/JZ.png" alt="JetSMART">
+                                                        <div class="flex-c">
+                                                            <span class="text-3">JetSMART · JZ 7012</span>
+                                                            <span class="text-3 c-scale-500">Airbus A320 · Duración 1h 30m</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-stop pt-2">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c">
+                                                    <span class="text-3.5 font-bold">07:45 · Arequipa (AQP)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Rodríguez Ballón</span>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="line-horizontal"></div>
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Vuelta</b> · jue 26 dic 2026 · Directo · 1h 25m</span>
+                                            <div class="flex-c">
+                                            <div class="itinerary-stop">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c pb-2">
+                                                    <span class="text-3.5 font-bold">19:40 · Arequipa (AQP)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Rodríguez Ballón</span>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-connector">
+                                                <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                <div class="itinerary-connector-body">
+                                                    <div class="flex-r ai-c gap-2">
+                                                        <img class="i-logos" src="../img/JZ.png" alt="JetSMART">
+                                                        <div class="flex-c">
+                                                            <span class="text-3">JetSMART · JZ 7019</span>
+                                                            <span class="text-3 c-scale-500">Airbus A321 · Duración 1h 25m</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-stop pt-2">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c">
+                                                    <span class="text-3.5 font-bold">21:05 · Lima (LIM)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Tarifa</span>
+                                            <span class="flex-r ai-c gap-2">
+                                                <span class="text-3 badge badge-blue uppercase w-fit">Basic</span>
+                                                <span class="text-3">Cabina Económica</span>
+                                            </span>
+                                            <!-- Condiciones (mismos datos que el modal de tarifas de AirSearch): check = incluido, $ = con costo, x = no aplica -->
+                                            <span class="flex-c gap-2 mt-1">
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-dolar"></use></svg>Cambio de fecha · Penalidad de US$ 100</span>
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-dolar"></use></svg>Selección de asiento · Con costo extra</span>
+                                                <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-close"></use></svg>Cancelación · No reembolsable</span>
+                                                <span class="text-2.5 c-scale-400">Las penalidades son cargos de la aerolínea y no incluyen los cargos por servicio.</span>
+                                            </span>
+                                        </div>
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Equipaje por pasajero</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-mochila"></use></svg>Artículo personal (mochila) · Incluido</span>
+                                            <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 text-4.5"><use xlink:href="#i-maleta-mano"></use></svg>Maleta de mano · No incluida</span>
+                                            <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 text-4.5"><use xlink:href="#i-bodega"></use></svg>Maleta en bodega · No incluida</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-item-row card-body flex-c gap-2 px-4 pt-4 pb-2 lg:px-6" data-price="131.54">
+                            <div class="flex-r gap-3">
+                                <img class="w-20 h-20 border-r-3 max-sm:hidden" src="https://www.mevoydeviaje.com/images/thumbs/0000130_boleto-aereo_80.png" alt="Vuelo a Puerto Maldonado" width="80" height="80">
+                                <div class="flex-c text-3 min-w-0">
+                                    <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                    <a class="text-4.5 c-default">Vuelo a Puerto Maldonado</a>
+                                    <span class="mt-1">9 ene - 16 ene 2027 · Reserva AZMT7T</span>
+                                    <span class="flex-r ai-c gap-1 mt-1">
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-user"></use></svg>Artur diaz | <em class="text-2.5">(Pasajero 1)</em>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="line-horizontal"></div>
+                            <div class="cart-item-footer is-collapsed flex-r jc-b ai-c gap-3">
+                                <div class="flex-r ai-c gap-2">
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-scale-500 cursor-pointer" data-quitar>
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-remove"></use></svg><span>Quitar</span>
+                                    </button>
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-primary cursor-pointer" onclick="toggleSection('item-AZMT7T-collapse')" aria-controls="item-AZMT7T-collapse">
+                                        <span>Detalle</span><svg class="bs-icon toggle-icon m-0"><use xlink:href="#i-arrow-bottom"></use></svg>
+                                    </button>
+                                </div>
+                                <span class="flex-r ai-c gap-1"><span class="text-3">Total:</span> <b class="text-4">$131.54</b></span>
+                            </div>
+                            <div id="item-AZMT7T-collapse" class="is-collapsed">
+                                <div class="flex-c lg:grid cl-2 gap-4 mb-3 mt-4 border-r-3">
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Ida</b> · vie 9 ene 2027 · 1 escala · 3h 15m</span>
+                                            <!-- Tramo con escala: mismo timeline que el modal "Itinerario" de AirSearch
+                                                 (.itinerary-stop / .itinerary-connector, ver styles.css) -->
+                                            <div class="flex-c">
+                                                <div class="itinerary-stop">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">08:30 · Lima (LIM)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 2073</span>
+                                                                <span class="text-3 c-scale-500">Airbus A320 · Duración 1h 15m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">09:45 · Cusco (CUZ)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Alejandro Velasco Astete</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector gap-0">
+                                                    <div class="itinerary-marker hidden"></div>
+                                                    <div class="itinerary-connector-body flex-c jc-c">
+                                                        <span class="badge badge-orange flex-r ai-c gap-1 w-fit"><svg class="bs-icon"><use xlink:href="#i-time"></use></svg>Escala en Cusco · 1h 10m</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">10:55 · Cusco (CUZ)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Alejandro Velasco Astete</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 2075</span>
+                                                                <span class="text-3 c-scale-500">Airbus A319 · Duración 50m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c">
+                                                        <span class="text-3.5 font-bold">11:45 · Puerto Maldonado (PEM)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Padre Aldámiz</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="line-horizontal"></div>
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Vuelta</b> · vie 16 ene 2027 · Directo · 2h 00m</span>
+                                            <div class="flex-c">
+                                            <div class="itinerary-stop">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c pb-2">
+                                                    <span class="text-3.5 font-bold">11:20 · Puerto Maldonado (PEM)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Padre Aldámiz</span>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-connector">
+                                                <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                <div class="itinerary-connector-body">
+                                                    <div class="flex-r ai-c gap-2">
+                                                        <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                        <div class="flex-c">
+                                                            <span class="text-3">LATAM Airlines · LA 2076</span>
+                                                            <span class="text-3 c-scale-500">Airbus A319 · Duración 2h 00m</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="itinerary-stop pt-2">
+                                                <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                <div class="flex-c">
+                                                    <span class="text-3.5 font-bold">13:20 · Lima (LIM)</span>
+                                                    <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Tarifa</span>
+                                            <span class="flex-r ai-c gap-2">
+                                                <span class="text-3 badge badge-blue uppercase w-fit">Light</span>
+                                                <span class="text-3">Cabina Económica</span>
+                                            </span>
+                                            <!-- Condiciones (mismos datos que el modal de tarifas de AirSearch): check = incluido, $ = con costo, x = no aplica -->
+                                            <span class="flex-c gap-2 mt-1">
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-dolar"></use></svg>Cambio de fecha · Penalidad de US$ 100</span>
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-dolar"></use></svg>Selección de asiento · Con costo extra</span>
+                                                <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-close"></use></svg>Cancelación · No reembolsable</span>
+                                                <span class="text-2.5 c-scale-400">Las penalidades son cargos de la aerolínea y no incluyen los cargos por servicio.</span>
+                                            </span>
+                                        </div>
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Equipaje por pasajero</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-mochila"></use></svg>Artículo personal (mochila) · Incluido</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-maleta-mano"></use></svg>Maleta de mano 10 kg · Incluida</span>
+                                            <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 text-4.5"><use xlink:href="#i-bodega"></use></svg>Maleta en bodega · No incluida</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Boleto con escalas en ida y vuelta (mismo itinerario que el modal de AirSearch) -->
+                        <div class="cart-item-row card-body flex-c gap-2 px-4 pt-4 pb-2 lg:px-6" data-price="689.20">
+                            <div class="flex-r gap-3">
+                                <img class="w-20 h-20 border-r-3 max-sm:hidden" src="../img/vuelos/miami_350x350.webp" alt="Miami" width="80" height="80">
+                                <div class="flex-c text-3 min-w-0">
+                                    <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                    <a class="text-4.5 c-default">Vuelo a Miami</a>
+                                    <span class="mt-1">13 feb - 21 feb 2027 · Reserva BQX4LP</span>
+                                    <span class="flex-r ai-c gap-1 mt-1">
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-user"></use></svg>Artur diaz | <em class="text-2.5">(Pasajero 1)</em>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="line-horizontal"></div>
+                            <div class="cart-item-footer is-collapsed flex-r jc-b ai-c gap-3">
+                                <div class="flex-r ai-c gap-2">
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-scale-500 cursor-pointer" data-quitar>
+                                        <svg class="bs-icon m-0"><use xlink:href="#i-remove"></use></svg><span>Quitar</span>
+                                    </button>
+                                    <button type="button" class="flex-r ai-c gap-1 p-1.5 bg-white border-none c-primary cursor-pointer" onclick="toggleSection('item-BQX4LP-collapse')" aria-controls="item-BQX4LP-collapse">
+                                        <span>Detalle</span><svg class="bs-icon toggle-icon m-0"><use xlink:href="#i-arrow-bottom"></use></svg>
+                                    </button>
+                                </div>
+                                <span class="flex-r ai-c gap-1"><span class="text-3">Total:</span> <b class="text-4">$689.20</b></span>
+                            </div>
+                            <div id="item-BQX4LP-collapse" class="is-collapsed">
+                                <div class="flex-c lg:grid cl-2 gap-4 mb-3 mt-4 border-r-3">
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Ida</b> · vie 13 feb 2027 · 1 escala · 5h 20m</span>
+                                            <div class="flex-c">
+                                                <div class="itinerary-stop">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">06:10 · Lima (LIM)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 2470</span>
+                                                                <span class="text-3 c-scale-500">Airbus A320 · Duración 2h 05m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">08:15 · Bogotá (BOG)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional El Dorado</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector gap-0">
+                                                    <div class="itinerary-marker hidden"></div>
+                                                    <div class="itinerary-connector-body flex-c jc-c">
+                                                        <span class="badge badge-orange flex-r ai-c gap-1 w-fit"><svg class="bs-icon"><use xlink:href="#i-time"></use></svg>Escala en Bogotá · 1h 00m</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">09:15 · Bogotá (BOG)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional El Dorado</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 1543</span>
+                                                                <span class="text-3 c-scale-500">Boeing 787-9 · Duración 2h 15m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c">
+                                                        <span class="text-3.5 font-bold">12:45 · Miami (MIA)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional de Miami</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="line-horizontal"></div>
+                                        <div class="flex-c gap-3">
+                                            <span class="text-3 c-scale-500"><b class="c-primary">Vuelta</b> · sáb 21 feb 2027 · 1 escala · 6h 35m</span>
+                                            <div class="flex-c">
+                                                <div class="itinerary-stop">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">14:30 · Miami (MIA)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional de Miami</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 1544</span>
+                                                                <span class="text-3 c-scale-500">Boeing 787-9 · Duración 3h 20m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">16:50 · Bogotá (BOG)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional El Dorado</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector gap-0">
+                                                    <div class="itinerary-marker hidden"></div>
+                                                    <div class="itinerary-connector-body flex-c jc-c">
+                                                        <span class="badge badge-orange flex-r ai-c gap-1 w-fit"><svg class="bs-icon"><use xlink:href="#i-time"></use></svg>Escala en Bogotá · 1h 10m</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c pb-2">
+                                                        <span class="text-3.5 font-bold">18:00 · Bogotá (BOG)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional El Dorado</span>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-connector">
+                                                    <div class="itinerary-marker"><span class="line-vertical-itinerary"></span></div>
+                                                    <div class="itinerary-connector-body">
+                                                        <div class="flex-r ai-c gap-2">
+                                                            <img class="i-logos" src="../img/LA.png" alt="LATAM Airlines">
+                                                            <div class="flex-c">
+                                                                <span class="text-3">LATAM Airlines · LA 2471</span>
+                                                                <span class="text-3 c-scale-500">Airbus A320 · Duración 2h 05m</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="itinerary-stop pt-2">
+                                                    <div class="itinerary-marker"><span class="itinerary-dot"></span></div>
+                                                    <div class="flex-c">
+                                                        <span class="text-3.5 font-bold">20:05 · Lima (LIM)</span>
+                                                        <span class="text-3 c-scale-500">Aeropuerto Internacional Jorge Chávez</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-c gap-5">
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Tarifa</span>
+                                            <span class="flex-r ai-c gap-2">
+                                                <span class="text-3 badge badge-blue uppercase w-fit">Plus</span>
+                                                <span class="text-3">Cabina Económica</span>
+                                            </span>
+                                            <!-- Condiciones (mismos datos que el modal de tarifas de AirSearch): check = incluido, $ = con costo, x = no aplica -->
+                                            <span class="flex-c gap-2 mt-1">
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5 c-primary"><use xlink:href="#i-checkmark"></use></svg>Cambio de fecha · Sin costo extra</span>
+                                                <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 mx-0.5 text-3.5 c-primary"><use xlink:href="#i-checkmark"></use></svg>Selección de asiento · Sin costo extra</span>
+                                                <span class="flex-r ai-c gap-2 text-3 c-scale-400"><svg class="bs-icon m-0 mx-0.5 text-3.5"><use xlink:href="#i-close"></use></svg>Cancelación · No reembolsable</span>
+                                                <span class="text-2.5 c-scale-400">Las penalidades son cargos de la aerolínea y no incluyen los cargos por servicio.</span>
+                                            </span>
+                                        </div>
+                                        <div class="flex-c gap-2">
+                                            <span class="text-3 c-scale-500">Equipaje por pasajero</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-mochila"></use></svg>Artículo personal (mochila) · Incluido</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-maleta-mano"></use></svg>Maleta de mano 10 kg · Incluida</span>
+                                            <span class="flex-r ai-c gap-2 text-3"><svg class="bs-icon m-0 text-4.5 c-primary"><use xlink:href="#i-bodega"></use></svg>Maleta en bodega 23 kg · Incluida</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medio de pago -->
+                    <div class="card-body flex-c gap-4 mt-4">
+                        <div class="text-4.5">¿Cómo deseas pagar?</div>
+                        <!-- grid rw-2: ambas filas 1fr = misma altura (la de la opcion mas alta) -->
+                        <ul class="grid rw-2 gap-2">
+                            <li>
+                                <label class="method-item h-full flex-r ai-l gap-2 px-4 py-3 border-r-3 cursor-pointer">
+                                    <input type="radio" name="paymentmethod" value="tarjeta" checked class="mt-1.5">
+                                    <span class="w-full flex-r ai-c jc-b gap-2">
+                                        <span class="flex-c">
+                                            <span class="text-4">Tarjeta de crédito / debito</span>
+                                            <span class="text-3 c-scale-500">Hasta 12 cuotas sin intereses</span>
+                                            <!-- ancho de cada logo segun su viewBox (IconSVG.js) a 14px de alto -->
+                                            <span class="flex-r wrap ai-c gap-x-2.5 gap-y-1 mt-1.5">
+                                                <svg class="h-3.5 w-14" width="56" height="14"><use xlink:href="#logo-bcp"></use></svg>
+                                                <svg class="h-3.5 w-12" width="48" height="14"><use xlink:href="#logo-bbva"></use></svg>
+                                                <svg class="h-3.5 w-19" width="76" height="14"><use xlink:href="#logo-interbank"></use></svg>
+                                                <svg class="h-3.5 w-14" width="56" height="14"><use xlink:href="#logo-dinersClub"></use></svg>
+                                            </span>
+                                        </span>
+                                        <img class="w-22 max-md:w-16 h-auto" src="https://www.mevoydeviaje.com/Themes/MeVoyDeViaje/Content/img/logos/visa-mastercard.png" alt="Visa y Mastercard" width="88" height="37">
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="method-item h-full flex-c jc-c px-4 py-3 border-r-3 cursor-pointer">
+                                    <span class="flex-r ai-l gap-2">
+                                        <input type="radio" name="paymentmethod" value="safetypay" class="mt-1.5">
+                                        <span class="flex-c">
+                                            <span class="text-4">Pago efectivo / Banca por internet</span>
+                                            <span class="text-3 c-scale-500">Transferencia o pago en efectivo vía SafetyPay</span>
+                                        </span>
+                                    </span>
+                                </label>
+                            </li>
+                        </ul>
+
+                        <!-- Formulario de tarjeta (en el sitio real son iframes de Niubiz): solo
+                             maqueta. checkout.js lo muestra con "Tarjeta"; el [hidden] va en un
+                             contenedor sin utilidades de display para que no las pise -->
+                        <div data-card-form>
+                            <div class="line-horizontal mb-4"></div>
+                            <div class="flex-c lg:grid cl-4 gap-3">
+                                <div class="flex-c gap-1 span-4">
+                                    <label for="ckNumero">Número de tarjeta</label>
+                                    <input id="ckNumero" type="text" class="input-text" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="off">
+                                </div>
+                                <div class="flex-c gap-1 span-2">
+                                    <label for="ckVence">Vencimiento</label>
+                                    <input id="ckVence" type="text" class="input-text" placeholder="MM/AA" autocomplete="off">
+                                </div>
+                                <div class="flex-c gap-1 span-2">
+                                    <label for="ckCvv">CVV</label>
+                                    <input id="ckCvv" type="text" class="input-text" placeholder="123" inputmode="numeric" autocomplete="off">
+                                </div>
+                                <div class="flex-c gap-1 span-2">
+                                    <label for="ckNombre">Nombre del titular</label>
+                                    <input id="ckNombre" type="text" class="input-text" value="Admin">
+                                </div>
+                                <div class="flex-c gap-1 span-2">
+                                    <label for="ckApellido">Apellidos del titular</label>
+                                    <input id="ckApellido" type="text" class="input-text" value="Smith">
+                                </div>
+                                <div class="flex-r jc-b ai-c gap-2 wrap span-4 mt-1">
+                                    <span class="flex-r ai-c gap-1 text-3 c-scale-500">
+                                        <svg class="bs-icon m-0 text-5 c-green"><use xlink:href="#i-security"></use></svg>
+                                        <span class="flex-c">
+                                            <span>Pago seguro con <b>Niubiz</b></span>
+                                            <span class="text-2.5">Aún no se hará ningún cargo</span>
+                                        </span>
+                                    </span>
+                                    <button type="button" class="btn btn-blue min-w-50 max-md:w-full">Usar esta tarjeta</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha (desktop): detalle, cupon, terminos y Pagar -->
+                <div class="flex-c gap-4 span-2 as-l lg:sticky top-2">
+                    <div class="card-body flex-c gap-3 max-md:hidden" data-total-info>
+                        <div class="text-4.5">Detalle de pago</div>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-c gap-2">
+                            <div class="flex-r jc-b gap-3"><span>Sub-total:</span><span data-subtotal>$925.74</span></div>
+                            <div class="flex-r jc-b gap-3"><span>Impuestos:</span><span>Incluido</span></div>
+                        </div>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r jc-b gap-3 text-5"><span>Total:</span><span data-total>$925.74</span></div>
+                    </div>
+                    <div class="card-body flex-c gap-4">
+                        <div class="text-4.5">¿Tienes un cupón de descuento?</div>
+                        <div class="flex-r ai-c gap-2">
+                            <input type="text" class="input-text w-full" placeholder="Código de cupón" autocomplete="off">
+                            <button type="button" class="btn btn-default-outline">Aplicar</button>
+                        </div>
+                    </div>
+                    <label class="flex-r ai-l gap-2 mt-4 cursor-pointer">
+                        <input type="checkbox" name="termsOfService" class="mt-0.75">
+                        <span>He leído y acepto los <a href="#" class="c-primary">términos y condiciones</a>.</span>
+                    </label>
+                    <button type="button" class="btn btn-primary w-full max-md:hidden" data-checkout-submit disabled>Pagar</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Barra fija de mobile/tablet (< 1024px): total, detalle desplegable, volver y Pagar -->
+    <div class="checkout-mobile-bar hidden max-md:grid ai-c gap-x-2 fixed left-0 right-0 bottom-0 z-40 px-4 pt-2.5 bg-white">
+        <div id="checkout-mobile-detalle" class="checkout-mobile-detalle pb-2.5" hidden></div>
+        <button type="button" class="checkout-mobile-toggle flex-c ai-l min-w-0 p-0 bg-white border-none text-l leading-tight cursor-pointer" aria-expanded="false" aria-controls="checkout-mobile-detalle">
+            <span class="flex-r ai-c gap-2 text-wrap-nowrap">
+                <span class="text-3">Total a pagar</span>
+                <span class="badge badge-blue flex-r ai-c gap-1 font-semibold">Detalle <svg class="bs-icon toggle-icon m-0"><use xlink:href="#i-arrow-bottom"></use></svg></span>
+            </span>
+            <b class="text-4.5 c-primary" data-total>$925.74</b>
+        </button>
+        <a href="CheckDate.html" class="btn-default flex-r ai-c jc-c size-11 border-r-10 text-5" title="Volver">
+            <svg class="bs-icon m-0"><use xlink:href="#i-arrow-back"></use></svg>
+        </a>
+        <button type="button" class="btn btn-primary min-w-28" data-checkout-submit disabled>Pagar</button>
+    </div>
+
+    <script src="shared/footer/_footer.js"></script>
+
+    <script src="../js/scriptCss.js"></script>
+    <script src="../js/destinations-data.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

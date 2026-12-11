@@ -64,10 +64,57 @@
                 <span class="max-sm:hidden">Hola Admin</span>
                 <svg class="bs-icon sm:hidden"><use xlink:href="#i-dots-vertical"></use></svg>
             </button>
-            <a class="flex-r gap-1 ai-c" type="button">
-                <svg class="bs-icon text-5 m-0"><use xlink:href="#i-carrito"></use></svg>
-                <span class="a-cyber text-2.5 px-2 border-r-3">1</span>
-            </a>
+            <!-- Carrito: como en mevoydeviaje.com, el icono lleva al carrito y en desktop
+                 (hover o foco) abre un mini carrito con los boletos (.header-carrito en styles.css) -->
+            <div class="header-carrito relative flex-r">
+                <a class="flex-r gap-1 ai-c c-white" href="${root}pages/Checkout.html" aria-label="Carrito de compras, 3 artículos">
+                    <svg class="bs-icon text-5 m-0"><use xlink:href="#i-carrito"></use></svg>
+                    <span class="a-cyber text-2.5 px-2 border-r-3">3</span>
+                </a>
+                <div class="carrito-flyout">
+                    <div class="carrito-flyout-body flex-c gap-3 p-3 bg-white border-r-3 c-default text-3">
+                        <span>Tienes <a class="font-bold c-default" href="${root}pages/Checkout.html">3 artículos</a> en tu carrito</span>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r gap-3">
+                            <img class="w-16 h-16 border-r-3" src="${root}img/vuelos/arequipa_350x350.webp" alt="Arequipa" width="64" height="64">
+                            <div class="flex-c min-w-0">
+                                <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                <span class="text-3.5 font-bold">Vuelo a Arequipa</span>
+                                <span>18 dic - 26 dic 2026</span>
+                                <span class="flex-r ai-c gap-1"><svg class="bs-icon"><use xlink:href="#i-user"></use></svg>1 pasajero</span>
+                                <span>Total: <b>$105.00</b></span>
+                            </div>
+                        </div>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r gap-3">
+                            <img class="w-16 h-16 border-r-3" src="https://www.mevoydeviaje.com/images/thumbs/0000130_boleto-aereo_80.png" alt="Vuelo a Puerto Maldonado" width="64" height="64">
+                            <div class="flex-c min-w-0">
+                                <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                <span class="text-3.5 font-bold">Vuelo a Puerto Maldonado</span>
+                                <span>9 ene - 16 ene 2027</span>
+                                <span class="flex-r ai-c gap-1"><svg class="bs-icon"><use xlink:href="#i-user"></use></svg>1 pasajero</span>
+                                <span>Total: <b>$131.54</b></span>
+                            </div>
+                        </div>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r gap-3">
+                            <img class="w-16 h-16 border-r-3" src="${root}img/vuelos/miami_350x350.webp" alt="Miami" width="64" height="64">
+                            <div class="flex-c min-w-0">
+                                <span class="c-scale-400">Ida y vuelta desde Lima</span>
+                                <span class="text-3.5 font-bold">Vuelo a Miami</span>
+                                <span>13 feb - 21 feb 2027</span>
+                                <span class="flex-r ai-c gap-1"><svg class="bs-icon"><use xlink:href="#i-user"></use></svg>1 pasajero</span>
+                                <span>Total: <b>$689.20</b></span>
+                            </div>
+                        </div>
+                        <div class="line-horizontal"></div>
+                        <div class="flex-r ai-c jc-b gap-2">
+                            <div class="flex-c">Sub-total: <b class="text-4">$925.74</b></div>
+                            <a class="btn btn-primary" href="${root}pages/Checkout.html">Ir al carrito</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     <div class="w-responsive line-horizontal-header"></div>
